@@ -1,0 +1,1926 @@
+/* Global layout */
+:root {
+  --ink: #1d1d1f;
+  --muted: #6e6e73;
+  --surface: #f5f5f7;
+  --accent: #0071e3;
+  scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: #fff;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+  overflow: clip;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+}
+
+ol li,
+ul li {
+  list-style: none;
+}
+
+/* Navigation */
+.NavMenu {
+  max-height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(29, 29, 31, .96) !important;
+  backdrop-filter: blur(16px);
+}
+
+.NavMenu .container {
+  min-height: 64px;
+}
+
+.NavMenu .navbar-brand {
+  font-size: 25px;
+  letter-spacing: .04em;
+  font-weight: 650;
+  font-family: 'Poppins', sans-serif;
+  color: #f5f5f7;
+}
+
+.NavMenuList {
+  align-items: center;
+  gap: clamp(12px, 2.4vw, 34px);
+}
+
+.NavMenuList a,
+.AboveContent a {
+  font-size: 14px;
+  color: #f5f5f7;
+}
+
+.NavMenuList a:last-child {
+  color: #2997ff;
+  transition: color .25s ease;
+}
+
+.NavMenuList a:last-child:hover {
+  color: #f5f5f7;
+}
+
+/* Hero */
+.HeroFlex {
+  position: relative;
+  width: 100%;
+  height: calc(100svh - 64px);
+  min-height: 620px;
+  max-height: 960px;
+  overflow: hidden;
+  background: #f5f5f7;
+  display: flex;
+  align-items: center;
+}
+
+.HeroImg {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 2;
+  box-sizing: border-box;
+  will-change: width, left;
+}
+
+.HeroImg img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  will-change: transform;
+}
+
+.HeroContent {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 50%;
+  padding: clamp(28px, 5vw, 76px);
+  z-index: 1;
+  opacity: 0;
+  transform: translateY(-50%);
+}
+
+.HeroContent h1,
+.AboutTitle h2,
+.SkillTitle h3,
+.SkillTitle h4,
+.SkillTitle h5,
+.SkillTitle h6 {
+  font-size: clamp(32px, 4vw, 60px);
+  font-weight: 700;
+  line-height: 1.12;
+  text-align: left;
+  margin: 15px 0 0;
+  letter-spacing: -.035em;
+}
+
+.SkillTitle h6 {
+  color: #fff;
+}
+
+.TagName {
+  font-size: 13px;
+  font-weight: 650;
+  color: #6e6e73;
+  text-align: left;
+  width: 100%;
+  display: block;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+
+.HeroContent p,
+.SkillTitle p {
+  font-size: 17px;
+  margin-top: 20px;
+  line-height: 1.7;
+  text-align: left;
+}
+
+.ContactWrapper .SkillTitle p {
+  color: #fff;
+  text-wrap: balance;
+}
+
+.HeroBtns {
+  max-width: 150px;
+  width: 100%;
+  margin: 15px 0;
+  padding-inline: 5px;
+}
+
+.HeroBtns button,
+.HeroBtns a {
+  width: 100%;
+  font-size: 14px;
+}
+
+/* Shared sections */
+.AboutSection,
+.SkillSection,
+.ExperienceSection,
+.ProjectSection {
+  position: relative;
+  width: 100%;
+  padding: clamp(72px, 8vw, 120px) clamp(20px, 5vw, 76px);
+  background: #fff;
+  z-index: 1;
+}
+
+.SkillSection {
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+}
+
+.ExperienceSection {
+  display: flex;
+  align-items: center;
+}
+
+.ProjectSection {
+  background: var(--surface);
+}
+
+.AboutIntro {
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+}
+
+.AboutIntro>.row {
+  width: 100%;
+  align-items: center;
+  row-gap: 36px;
+}
+
+.AboutTitle h2 {
+  font-size: clamp(30px, 3.2vw, 46px);
+}
+
+.AboutContent p {
+  font-size: 16px;
+  text-align: left;
+  color: var(--ink);
+  padding-bottom: 18px;
+  line-height: 1.75;
+}
+
+.AboutCatchy {
+  padding: 0 0 20px;
+}
+
+.DownloadBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 170px;
+  width: fit-content;
+}
+
+.AboutCounter {
+  width: 100%;
+  color: var(--ink);
+  padding: 0 10px;
+}
+
+.CounterItem {
+  padding: 0 15px 34px;
+}
+
+.CounterItem h3 {
+  font-size: clamp(30px, 3vw, 38px);
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 16px;
+  line-height: 1;
+}
+
+.CounterItem h4 {
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.CounterItem p {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+  font-weight: 600;
+}
+
+/* Skills */
+.SkillWrapper,
+.ExperienceWrapper,
+.ProjectWrapper,
+.ContactWrapper {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.SkillSection .row {
+  align-items: center;
+  row-gap: 38px;
+}
+
+.SkillTitle h3,
+.SkillTitle h5 {
+  font-size: clamp(32px, 3.8vw, 48px);
+}
+
+.SkillList {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.SkillList ul {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  padding: 0;
+  margin: 0;
+}
+
+.Skills {
+  width: 100%;
+  min-height: 145px;
+  padding: 24px 12px;
+  background: #fff;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, .035);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.Skills:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .08);
+}
+
+.Skills img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.Skills p {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink);
+  padding-top: 12px;
+  margin: 0;
+}
+
+/* Experience */
+.ExperienceSection .row {
+  width: 100%;
+  align-items: flex-start;
+  row-gap: 38px;
+}
+
+.ExperienceTimeline {
+  position: relative;
+  min-height: 500px;
+  padding-left: 0;
+}
+
+.TimelineTrack {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 24px;
+  width: 4px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.TimelineBase {
+  position: absolute;
+  inset: 0;
+  background: #6e6e7378;
+  border-radius: 10px;
+}
+
+.TimelineProgress {
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  border-radius: 10px;
+  transform: scaleY(0);
+  transform-origin: top center;
+}
+
+.CompanyList {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 42px;
+  align-items: flex-start;
+  row-gap: 14px;
+}
+
+.CompanyLogo {
+  flex: 0 0 50px;
+  max-width: 50px;
+  padding: 0;
+}
+
+.CompanyLogo img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  background: #000;
+  border-radius: 50%;
+  border: 2px solid #6e6e73;
+}
+
+.CompanyName,
+.CompanyDesc {
+  padding-inline: 12px;
+}
+
+.CompanyName p,
+.CompanyDesc>p {
+  font-size: 16px;
+  color: var(--ink);
+  font-weight: 700;
+  text-align: left;
+  margin: 0;
+}
+
+.CompanyName span {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+  text-align: left;
+  width: 100%;
+  display: block;
+  padding-top: 5px;
+}
+
+.CompanyDesc {
+  text-align: left;
+}
+
+.CompanyDesc ul {
+  padding-left: 18px;
+  margin: 8px 0 0;
+}
+
+.CompanyDesc ul li {
+  list-style-type: disc;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+  padding: 4px 0;
+}
+
+/* Projects */
+.NavProjectTabs {
+  max-width: 100%;
+  width: fit-content;
+  background: #e8e8ed;
+  padding: 7px;
+  border-radius: 999px;
+  margin: 34px 0;
+}
+
+.NavProjectTabs .row {
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  margin: 0;
+}
+
+.NavName {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  padding: 9px 15px;
+  white-space: nowrap;
+  cursor: pointer;
+  border-radius: 999px;
+  width: 120px;
+      transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        transform 0.3s ease;
+}
+.NavName:hover {
+    transform: translateY(-2px);
+}
+
+.NavName.NavActive {
+  background: var(--ink);
+  color: #fff;
+}
+.NavName:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+.ProjectCards .row {
+  display: flex;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  margin: 0;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+
+.ProjectCardsTrack {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 22px;
+  margin: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-bottom: 8px;
+}
+
+.ProjectCardsTrack::-webkit-scrollbar {
+  display: none;
+}
+
+.ProjectCardCol {
+  flex: 0 0 clamp(280px, 30vw, 350px);
+  width: auto;
+  max-width: none;
+  padding: 0;
+  scroll-snap-align: start;
+}
+
+/* Apple-style Carousel Arrows */
+
+.ProjectCarouselControls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.CarouselArrow {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: #e8e8ed;
+  color: #0000008f;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    opacity 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.CarouselArrow:not(:disabled):hover {
+  background: #1d1d1f;
+  border-color: #1d1d1f;
+  color: #fff;
+}
+
+.CarouselArrow:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+  /* background: #f5f5f7;
+  color: #6e6e73; */
+}
+
+
+.ProjectCard {
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  padding: 14px;
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.ProjectImage {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 11px;
+}
+
+.ProjectImage img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s ease;
+}
+
+.ProjectCard:hover .ProjectImage img {
+  transform: scale(1.035);
+}
+
+.ProjectInfo {
+  padding: 16px 4px 4px;
+  text-align: left;
+}
+
+.ProjectInfo h5 {
+  font-size: 18px;
+  font-weight: 650;
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.ProjectTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ProjectTags span {
+  background: #1f1f1d;
+  color: #eee;
+  border-radius: 20px;
+  padding: 5px 9px;
+  font-size: 11px;
+}
+
+.ProjectLink {
+  display: inline-flex;
+  gap: 7px;
+  align-items: center;
+  margin-top: 17px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.ProjectLink:hover {
+  color: var(--accent);
+}
+
+/* Contact and footer */
+.ContactSection {
+  background: url('/images/footer-background.png'), #1d1d1f;
+  min-height: 420px;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  padding: clamp(65px, 8vw, 110px) clamp(20px, 5vw, 76px);
+  z-index: 1;
+}
+
+.ContactSection::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, .58);
+  z-index: -1;
+}
+
+.ContactWrapper .row {
+  align-items: center;
+  row-gap: 42px;
+}
+
+.FooterContent {
+  border-right: 1px solid #8d84844d;
+  padding: 10px 35px 10px 0;
+}
+
+.ContactWrapper .TagName {
+  color: #a1a1a6;
+}
+
+.PersonalInfo {
+  display: grid;
+  justify-items: start;
+  gap: 26px;
+  max-width: 500px;
+  width: 100%;
+  margin: 0 auto;
+  padding-inline: 40px;
+}
+
+.PersonalInfo a,
+.PersonalInfo span {
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 13px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.PersonalInfo svg {
+  flex: 0 0 auto;
+  background: #eeeeee69;
+  outline: 5px solid #eeeeee69;
+  border-radius: 1px;
+}
+
+.GetBtn {
+  font-size: 13px;
+  border-radius: 50px;
+  color: #333;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.BtnsIcons {
+  align-items: center;
+}
+
+.IconsList {
+  justify-content: flex-start;
+  align-items: center;
+  gap: 20px;
+}
+
+.IconsList svg {
+  fill: #fff;
+  font-size: 22px;
+  color: #fff;
+}
+
+.FooterSection {
+  background: #1d1d1d;
+  color: #fff;
+  padding: 13px 12px;
+  border-top: 1px solid #eeeeee54;
+}
+
+.FooterWrapper p {
+  font-size: 13px;
+  text-align: center;
+  margin-bottom: 0;
+}
+
+/* Tablet */
+@media (max-width: 991.98px) {
+  .NavMenuList {
+    align-items: stretch;
+    gap: 2px;
+    padding: 12px 0 16px;
+  }
+
+  .NavMenuList a {
+    padding: 10px 4px;
+  }
+
+  .HeroFlex {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .HeroImg {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    height: clamp(300px, 48vw, 470px);
+    order: 0;
+  }
+
+  .HeroImg img {
+    object-position: center 35%;
+  }
+
+  .HeroContent {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    padding: 42px clamp(22px, 6vw, 60px) 48px;
+    opacity: 1;
+    transform: none;
+    order: 1;
+  }
+
+  .HeroContent h1 {
+    font-size: clamp(34px, 6vw, 52px);
+  }
+
+  .HeroContent p {
+    font-size: 16px;
+  }
+
+  .AboutIntro {
+    min-height: 0;
+  }
+
+  .SkillList ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ProjectCards .row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .CompanyName {
+    flex: 1;
+  }
+
+  .CompanyDesc {
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding-left: 68px;
+  }
+
+  .ExperienceTimeline {
+    min-height: 0;
+  }
+
+  .TimelineTrack {
+    bottom: 25px;
+  }
+
+  .FooterContent {
+    border-right: 0;
+    border-bottom: 1px solid #8d84844d;
+    padding: 0 0 30px;
+  }
+
+  .PersonalInfo {
+    padding: 0;
+    max-width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 575.98px) {
+
+  .NavMenu,
+  .NavMenu .container {
+    min-height: 58px;
+  }
+
+  .NavMenu .navbar-brand {
+    font-size: 22px;
+  }
+
+  .HeroImg {
+    height: 310px;
+  }
+
+  .HeroContent {
+    padding: 32px 22px 40px;
+  }
+
+  .HeroContent h1 {
+    font-size: clamp(31px, 9vw, 42px);
+  }
+
+  .HeroContent p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  .HeroContent .row {
+    flex-direction: column;
+  }
+
+  .HeroBtns {
+    max-width: 100%;
+    margin: 7px 0;
+  }
+
+  .AboutSection,
+  .SkillSection,
+  .ExperienceSection,
+  .ProjectSection {
+    padding: 65px 20px;
+  }
+
+  .AboutIntro>.row {
+    row-gap: 28px;
+  }
+
+  .AboutTitle h2,
+  .SkillTitle h3,
+  .SkillTitle h5 {
+    font-size: 32px;
+  }
+
+  .AboutContent p {
+    font-size: 15px;
+  }
+
+  .CounterItem {
+    padding: 8px 8px 25px;
+  }
+
+  .CounterItem h3 {
+    font-size: 30px;
+  }
+
+  .CounterItem h4 {
+    font-size: 15px;
+  }
+
+  .CounterItem p {
+    font-size: 12px;
+  }
+
+  .SkillSection .row {
+    row-gap: 28px;
+  }
+
+  .SkillList ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .Skills {
+    min-height: 125px;
+    padding: 18px 8px;
+  }
+
+  .Skills img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .CompanyList {
+    margin-bottom: 32px;
+  }
+
+  .CompanyLogo {
+    flex-basis: 42px;
+    max-width: 42px;
+  }
+
+  .CompanyLogo img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .CompanyName,
+  .CompanyDesc {
+    padding-left: 12px;
+    padding-right: 0;
+  }
+
+  .CompanyName p,
+  .CompanyDesc>p {
+    font-size: 14px;
+  }
+
+  .CompanyName span {
+    font-size: 12px;
+  }
+
+  .CompanyDesc {
+    padding-left: 54px;
+  }
+
+  .CompanyDesc ul li {
+    font-size: 13px;
+  }
+
+  .TimelineTrack {
+    left: 19px;
+    width: 3px;
+  }
+
+  .NavProjectTabs {
+    width: 100%;
+    border-radius: 14px;
+    margin: 25px 0;
+  }
+
+  .NavProjectTabs .row {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+  }
+  .NavProjectTabs .row::-webkit-scrollbar{
+    display: none;
+  }
+  .NavName {
+    font-size: 12px;
+    padding: 8px 11px;
+  }
+
+  .ProjectCards .row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  
+
+    .ProjectCardCol {
+    flex-basis: 85%;
+  }
+
+  .ProjectCardsTrack {
+    gap: 16px;
+  }
+
+  .ProjectCarouselControls {
+    margin-top: 20px;
+  }
+
+  /* .CarouselArrow {
+    width: 38px;
+    height: 38px;
+  } */
+
+
+
+
+
+
+  .ProjectCard {
+    max-width: none;
+  }
+
+  .ContactSection {
+    padding: 65px 22px;
+  }
+
+  .ContactWrapper .SkillTitle h6 {
+    font-size: 32px;
+  }
+
+  .PersonalInfo {
+    gap: 20px;
+  }
+
+  .PersonalInfo a,
+  .PersonalInfo span {
+    font-size: 13px;
+  }
+
+  .FooterWrapper p {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+}
+
+
+
+/* =========================================================
+   RESPONSIVE OVERRIDES
+   Keeps the existing visual design and improves layout
+   from small phones through wide desktop screens.
+   ========================================================= */
+
+/* Fluid defaults */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+}
+
+#root,
+main,
+section {
+  max-width: 100%;
+}
+
+.NavMenu {
+  max-height: none;
+}
+
+.NavMenu .container,
+.SkillWrapper,
+.ExperienceWrapper,
+.ProjectWrapper,
+.ContactWrapper {
+  width: 100%;
+}
+
+.HeroContent,
+.AboutContent,
+.SkillTitle,
+.CompanyDesc,
+.ProjectInfo,
+.FooterContent {
+  min-width: 0;
+}
+
+.HeroContent p,
+.AboutContent p,
+.SkillTitle p,
+.CompanyDesc li,
+.PersonalInfo a,
+.PersonalInfo span {
+  overflow-wrap: anywhere;
+}
+
+/* Remove the conflicting grid declaration: the projects are a
+   horizontal flex carousel, not a CSS grid. */
+.ProjectCards .row,
+.ProjectCardsTrack {
+  display: flex;
+  grid-template-columns: none;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+
+.ProjectCards .row {
+  gap: 22px;
+  margin-inline: 0;
+}
+
+.ProjectCardsTrack {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ProjectCardCol {
+  flex: 0 0 clamp(260px, 30vw, 350px);
+  min-width: 0;
+}
+
+.ProjectCard {
+  min-width: 0;
+}
+
+.ProjectInfo h5 {
+  overflow-wrap: anywhere;
+}
+
+.NavProjectTabs {
+  max-width: 100%;
+}
+
+.NavProjectTabs .row {
+  min-width: 0;
+}
+
+/* Large desktops: prevent content from becoming excessively wide. */
+@media (min-width: 1440px) {
+  .AboutSection,
+  .SkillSection,
+  .ExperienceSection,
+  .ProjectSection,
+  .ContactSection {
+    padding-inline: max(76px, calc((100vw - 1440px) / 2));
+  }
+}
+
+/* Standard laptops and compact desktops. */
+@media (max-width: 1199.98px) {
+  .HeroContent {
+    width: 55%;
+  }
+
+  .AboutSection,
+  .SkillSection,
+  .ExperienceSection,
+  .ProjectSection {
+    padding-inline: clamp(28px, 4vw, 56px);
+  }
+
+  .SkillList ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .ProjectCardCol {
+    flex-basis: clamp(270px, 38vw, 340px);
+  }
+
+  .PersonalInfo {
+    padding-inline: 20px;
+  }
+}
+
+/* Tablets and smaller laptops. */
+@media (max-width: 991.98px) {
+  .NavMenu {
+    max-height: none;
+  }
+
+  .HeroFlex {
+    min-height: 0;
+    height: auto;
+    max-height: none;
+  }
+
+  .HeroImg {
+    height: clamp(280px, 48vw, 440px);
+  }
+
+  .HeroContent {
+    width: 100%;
+    padding: 38px clamp(24px, 6vw, 58px) 46px;
+  }
+
+  .AboutIntro {
+    min-height: 0;
+  }
+
+  .AboutIntro > .row {
+    row-gap: 28px;
+  }
+
+  .SkillSection .row,
+  .ExperienceSection .row,
+  .ContactWrapper .row {
+    row-gap: 30px;
+  }
+
+  .SkillList ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ExperienceTimeline {
+    min-height: 0;
+  }
+
+  .CompanyDesc {
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding-left: 68px;
+  }
+
+  .FooterContent {
+    border-right: 0;
+    border-bottom: 1px solid #8d84844d;
+    padding: 0 0 28px;
+  }
+
+  .PersonalInfo {
+    max-width: 100%;
+    padding-inline: 0;
+  }
+
+  .ProjectCardCol {
+    flex-basis: min(44vw, 340px);
+  }
+    .NavMenu {
+    height: 64px;
+    min-height: 64px;
+    background: #1d1d1f !important;
+  }
+
+  .NavMenu .container {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 20px;
+    min-height: auto;
+  }
+
+  .NavMenu .navbar-collapse {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: #000;
+    z-index: 1055;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-y: auto;
+    padding: 80px 25px 40px;
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-15px);
+
+    transition:
+      opacity 0.4s ease,
+      transform 0.4s ease,
+      visibility 0.4s ease;
+  }
+
+  .NavMenu .navbar-collapse.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  /* Keep the collapsing element from using Bootstrap's height animation */
+  .NavMenu .navbar-collapse.collapsing {
+    height: 100vh !important;
+    height: 100dvh !important;
+    width: 100%;
+    overflow: hidden;
+    transition: none !important;
+  }
+
+  .NavMenuList {
+    width: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 0 !important;
+  }
+
+  .NavMenuList .nav-link {
+    color: #fff !important;
+    font-size: clamp(24px, 5vw, 36px);
+    font-weight: 500;
+    padding: 8px 15px;
+    opacity: 0;
+    transform: translateY(15px);
+    transition:
+      opacity 0.35s ease,
+      transform 0.35s ease,
+      color 0.25s ease;
+  }
+
+  .NavMenu .navbar-collapse.show .nav-link {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Stagger the menu items */
+  .NavMenu .navbar-collapse.show .nav-link:nth-child(1) {
+    transition-delay: 0.05s;
+  }
+
+  .NavMenu .navbar-collapse.show .nav-link:nth-child(2) {
+    transition-delay: 0.10s;
+  }
+
+  .NavMenu .navbar-collapse.show .nav-link:nth-child(3) {
+    transition-delay: 0.15s;
+  }
+
+  .NavMenu .navbar-collapse.show .nav-link:nth-child(4) {
+    transition-delay: 0.20s;
+  }
+
+  .NavMenu .navbar-collapse.show .nav-link:nth-child(5) {
+    transition-delay: 0.25s;
+  }
+
+  .NavMenu .navbar-collapse.show .nav-link:nth-child(6) {
+    transition-delay: 0.30s;
+  }
+
+  .NavMenu .navbar-collapse.show .nav-link:nth-child(7) {
+    transition-delay: 0.35s;
+  }
+
+  .NavMenuList .nav-link:hover {
+    color: #999 !important;
+  }
+
+  /* Keep navbar controls above the black overlay */
+  .NavMenu .navbar-brand,
+  .NavMenu .navbar-toggler {
+    position: relative;
+    z-index: 1060;
+  }
+
+  /* Prevent desktop scroll shrink from affecting mobile navbar */
+  .NavMenu.navbar-scrolled {
+    height: 64px;
+    min-height: 64px;
+  }
+}
+
+/* Large phones and portrait tablets. */
+@media (max-width: 767.98px) {
+  .AboutSection,
+  .SkillSection,
+  .ExperienceSection,
+  .ProjectSection {
+    padding: 68px 24px;
+  }
+
+  .ContactSection {
+    padding: 68px 24px;
+  }
+
+  .AboutIntro > .row {
+    row-gap: 24px;
+  }
+
+  .AboutTitle h2,
+  .SkillTitle h3,
+  .SkillTitle h5 {
+    font-size: clamp(30px, 6vw, 38px);
+  }
+
+  .AboutContent p,
+  .SkillTitle p {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .SkillList ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+  }
+
+  .Skills {
+    min-height: 125px;
+    padding: 18px 10px;
+  }
+
+  .CompanyList {
+    margin-bottom: 30px;
+  }
+
+  .CompanyDesc {
+    padding-left: 58px;
+  }
+
+  .NavProjectTabs {
+    width: 100%;
+    margin: 26px 0;
+    padding: 6px;
+    border-radius: 14px;
+  }
+
+  .NavProjectTabs .row {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .NavProjectTabs .row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .NavName {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 38px;
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+
+  .ProjectCards .row,
+  .ProjectCardsTrack {
+    gap: 16px;
+  }
+
+  .ProjectCardCol {
+    flex-basis: min(78vw, 330px);
+  }
+
+  .ProjectCarouselControls {
+    margin-top: 18px;
+  }
+
+  .CarouselArrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .ContactWrapper .SkillTitle h6 {
+    font-size: clamp(28px, 6vw, 36px);
+  }
+
+  .PersonalInfo {
+    gap: 20px;
+  }
+  .IconsSmall {
+    width: 21px;
+    height: auto;
+}
+.BtnsIcons.row{
+  row-gap: 0;
+}
+}
+
+/* Small phones. */
+@media (max-width: 575.98px) {
+  .NavMenu,
+  .NavMenu .container {
+    min-height: 58px;
+  }
+
+  .NavMenu .navbar-brand {
+    font-size: 21px;
+  }
+
+  .HeroImg {
+    height: clamp(240px, 72vw, 320px);
+  }
+
+  .HeroContent {
+    padding: 30px 22px 38px;
+  }
+
+  .HeroContent h1 {
+    font-size: clamp(30px, 9vw, 42px);
+    line-height: 1.12;
+  }
+
+  .HeroContent p {
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .HeroContent .row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .HeroBtns {
+    max-width: 220px;
+    margin: 6px 0;
+  }
+
+  .AboutSection,
+  .SkillSection,
+  .ExperienceSection,
+  .ProjectSection {
+    padding: 58px 18px;
+  }
+
+  .ContactSection {
+    padding: 58px 18px;
+  }
+
+  .AboutTitle h2,
+  .SkillTitle h3,
+  .SkillTitle h5 {
+    font-size: 30px;
+  }
+
+  .AboutContent p {
+    font-size: 14px;
+    padding-bottom: 12px;
+  }
+
+  .CounterItem {
+    padding: 8px 6px 22px;
+  }
+
+  .CounterItem h3 {
+    font-size: 28px;
+  }
+
+  .CounterItem h4 {
+    font-size: 14px;
+  }
+
+  .CounterItem p {
+    font-size: 11px;
+  }
+
+  .SkillList ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .Skills {
+    min-height: 116px;
+    padding: 16px 7px;
+  }
+
+  .Skills img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .Skills p {
+    font-size: 12px;
+  }
+
+  .TimelineTrack {
+    left: 19px;
+    width: 3px;
+  }
+
+  .CompanyLogo {
+    flex: 0 0 42px;
+    max-width: 42px;
+  }
+
+  .CompanyLogo img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .CompanyName,
+  .CompanyDesc {
+    padding-right: 0;
+  }
+
+  .CompanyName {
+    padding-left: 10px;
+  }
+
+  .CompanyName p,
+  .CompanyDesc > p {
+    font-size: 13px;
+  }
+
+  .CompanyName span {
+    font-size: 11px;
+  }
+
+  .CompanyDesc {
+    padding-left: 52px;
+  }
+
+  .CompanyDesc ul {
+    padding-left: 16px;
+  }
+
+  .CompanyDesc ul li {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .NavProjectTabs {
+    margin: 22px 0;
+  }
+
+  .NavName {
+    padding: 8px 12px;
+    font-size: 11px;
+  }
+
+  .ProjectCardCol {
+    flex-basis: 86%;
+  }
+
+  .ProjectCard {
+    padding: 11px;
+    border-radius: 15px;
+  }
+
+  .ProjectImage {
+    border-radius: 9px;
+  }
+
+  .ProjectInfo {
+    padding: 13px 3px 3px;
+  }
+
+  .ProjectInfo h5 {
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .ProjectTags {
+    gap: 6px;
+  }
+
+  .ProjectTags span {
+    font-size: 10px;
+    padding: 5px 8px;
+  }
+
+  .ProjectLink {
+    margin-top: 14px;
+    font-size: 12px;
+  }
+
+  .PersonalInfo {
+    gap: 18px;
+  }
+
+  .PersonalInfo a,
+  .PersonalInfo span {
+    font-size: 12px;
+    gap: 11px;
+  }
+
+  .FooterWrapper p {
+    font-size: 11px;
+    line-height: 1.5;
+  }
+
+  .NavMenu {
+    height: 58px;
+  }
+
+  .NavMenu .navbar-brand {
+    font-size: 22px;
+  }
+
+  .NavMenu .navbar-collapse {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .NavMenuList {
+    gap: 8px;
+  }
+
+  .NavMenuList .nav-link {
+    font-size: 27px;
+  }
+}
+
+/* Very narrow phones (320–375px). */
+@media (max-width: 375px) {
+  .AboutSection,
+  .SkillSection,
+  .ExperienceSection,
+  .ProjectSection,
+  .ContactSection {
+    padding-inline: 15px;
+  }
+
+  .HeroContent {
+    padding-inline: 18px;
+  }
+
+  .HeroContent h1 {
+    font-size: 29px;
+  }
+
+  .SkillList ul {
+    gap: 8px;
+  }
+
+  .Skills {
+    min-height: 108px;
+  }
+
+  .ProjectCardCol {
+    flex-basis: 90%;
+  }
+
+  .ProjectCarouselControls {
+    gap: 9px;
+  }
+
+  .PersonalInfo a,
+  .PersonalInfo span {
+    font-size: 11px;
+  }
+}
+
+/* Respect reduced-motion preferences in CSS. */
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+
+
+/* =========================================
+   NAVBAR BASE & DESKTOP SCROLL EFFECT
+========================================= */
+
+.NavMenu {
+  min-height: 64px;
+  height: 64px;
+  position: sticky;
+  top: 0;
+  z-index: 1050;
+  background: rgba(29, 29, 31, 0.96) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition:
+    height 0.35s ease,
+    min-height 0.35s ease,
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.NavMenu .container {
+  /* min-height: inherit; */
+  transition: min-height 0.35s ease;
+}
+
+.NavMenu .navbar-brand {
+  transition:
+    font-size 0.35s ease,
+    letter-spacing 0.35s ease;
+}
+
+.NavMenu.navbar-scrolled {
+  height: 54px;
+  min-height: 54px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.NavMenu.navbar-scrolled .navbar-brand {
+  font-size: 22px;
+}
+
+/* =========================================
+   CUSTOM HAMBURGER BUTTON
+========================================= */
+
+.NavMenuToggle {
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 8px !important;
+  position: relative;
+  z-index: 1060;
+}
+
+.NavMenuToggle:focus {
+  box-shadow: none !important;
+}
+
+.HamburgerIcon {
+  width: 25px;
+  height: 20px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.HamburgerIcon span {
+  width: 100%;
+  height: 2px;
+  background: #fff;
+  border-radius: 5px;
+  position: absolute;
+  left: 0;
+  transition:
+    transform 0.35s ease,
+    top 0.35s ease,
+    opacity 0.25s ease;
+}
+
+.HamburgerIcon span:nth-child(1) {
+  top: 2px;
+}
+
+.HamburgerIcon span:nth-child(2) {
+  top: 9px;
+}
+
+.HamburgerIcon span:nth-child(3) {
+  top: 16px;
+}
+
+/* Hamburger to close icon */
+
+.NavMenuToggle.is-open .HamburgerIcon span:nth-child(1) {
+  top: 9px;
+  transform: rotate(45deg);
+}
+
+.NavMenuToggle.is-open .HamburgerIcon span:nth-child(2) {
+  opacity: 0;
+  transform: translateX(10px);
+}
+
+.NavMenuToggle.is-open .HamburgerIcon span:nth-child(3) {
+  top: 9px;
+  transform: rotate(-45deg);
+}
+
+/* Remove Bootstrap's default hamburger image */
+.NavMenuToggle .navbar-toggler-icon {
+  display: none;
+}
+
+/* =========================================
+   FULL SCREEN MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 991.98px) {
+
+
+}
+
+/* =========================================
+   SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 575.98px) {
+
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .NavMenu,
+  .NavMenu *,
+  .HamburgerIcon span {
+    transition-duration: 0.01ms !important;
+  }
+}
